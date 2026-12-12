@@ -57,6 +57,11 @@ def execute(action, *args, **kwargs):
         raise HTTPException(status_code=500, detail="The run could not complete. Check the server log.") from error
 
 
+@app.get("/health", include_in_schema=False)
+def health():
+    return {"status": "ok"}
+
+
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse(STATIC / "index.html")
