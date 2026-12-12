@@ -9,7 +9,8 @@ from langgraph.types import Send, interrupt
 from scout.analysis import analyse, valid_skills
 from scout.demo_data import DEMO_DATE
 from scout.intake import TITLES, baseline, normalize
-from scout.jobs import make_search_tool
+from scout.jobs import PAGE_SIZE, make_search_tool
+from scout.settings import call_limit
 from scout.models import (
     COUNTRIES, BatchOutcome, Brief, Exchange, HiringRequest, IntakeDecision, Market, Mode,
     Posting, Question, Recommendations, RunNotes, SearchPlan, TitleVariants,
@@ -45,17 +46,27 @@ class BatchInput(TypedDict):
 
 
 def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | None = None,
-                app_id="", app_key="", store=None):
-    search_tool = make_search_tool(mode, app_id, app_key, client)
+                app_id="", app_key="", store=None, cache_dir=None):
+    limit = call_limit() if mode == "live" else None
+
+    def calls_used(state):
+        return sum(item.get("attempts", 0) for item in state.get("searches", []))
 
     def intake(state: ScoutState) -> dict:
         request = HiringRequest.model_validate(state["request"])
+        local = baseline(request)
+        # Resolve familiar markets and obvious ambiguity without asking the model to guess.
+        known_scope = local.market.country and not request.details and (
+            bool(local.questions) or normalize(request.role) in TITLES
+        )
         interpreted = None
-        if model is not None:
+        if model is not None and not known_scope:
             interpreted = structured(
                 model, IntakeDecision,
                 "Resolve the hiring role and geographic search scope. Preserve explicit user preferences. "
-                "Use the full request and clarification history. Ask 1 to 3 targeted questions only if "
+                "Use the full request and clarification history. Return questions=[] for a clear title and city. "
+                "Never ask about optional preferences. Leave unspecified seniority empty. Use lowercase country codes. "
+                "Ask 1 to 3 targeted questions only if "
                 "specialty, city/region scope or country is genuinely ambiguous. Infer common cities if "
                 "unambiguous, but do not guess a specialty or choose a city inside a region. "
                 "For an explicit region-wide search, use the region. Supported country codes and "
@@ -64,10 +75,12 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
                 {"request": request.model_dump(), "history": state.get("clarifications", []),
                  "supported": COUNTRIES},
             )
-        local = baseline(request)
         decision = interpreted or local
         market = decision.market
-        questions = {question.field: question for question in decision.questions if question.prompt.strip()}
+        if local.market.country and not request.details and not local.questions:
+            market = local.market
+        questions = {question.field: question for question in decision.questions if question.prompt.strip()
+                     and (question.field != "details" or local.questions or request.details)}
         if interpreted:
             for question in local.questions:
                 if question.field == "role":
@@ -83,12 +96,12 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
                 field="location", prompt="Which city and supported Adzuna country should I search?"))
         market = market.model_copy(update={
             "role": market.role.strip()[:100], "location": market.location.strip()[:100],
-            "seniority": request.seniority.strip() or market.seniority,
+            "seniority": request.seniority.strip(),
             "work_mode": request.work_mode,
             "currency": request.currency.strip().upper() or COUNTRIES.get(market.country, ""),
         })
         notes = list(state.get("notes", []))
-        if model is not None and interpreted is None:
+        if model is not None and not known_scope and interpreted is None:
             notes.append("Intake used local rules after an unavailable or invalid model response.")
         return {"market": market.model_dump(), "questions": [q.model_dump() for q in questions.values()], "notes": notes}
 
@@ -127,8 +140,9 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
 
     def plan(state: ScoutState) -> dict:
         market = Market.model_validate(state["market"])
-        base = [market.role, *TITLES.get(normalize(market.role), [])]
-        variants = structured(
+        known = TITLES.get(normalize(market.role))
+        base = [market.role, *(known or [])]
+        variants = None if known else structured(
             model, TitleVariants,
             "Suggest up to three alternative job titles used for the same role. Keep seniority and speciality. "
             "Exclude adjacent occupations that would distort market statistics. Use short title strings only.",
@@ -141,9 +155,10 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
             if len(normalize(title)) >= 2:
                 unique_titles.setdefault(normalize(title), title)
         titles = list(unique_titles.values())
-        window = SearchPlan(titles=titles[:4], days=30, target=240, minimum=25)
+        target = min(240, limit * PAGE_SIZE) if limit else 240
+        window = SearchPlan(titles=titles[:4], days=30, target=target, minimum=25)
         notes = list(state.get("notes", []))
-        if model is not None and not variants:
+        if model is not None and not known and not variants:
             notes.append("The search used local title variants after an unavailable or invalid planning response.")
         return {"plan": window.model_dump(), "plan_review": "skipped", "notes": notes}
 
@@ -155,9 +170,15 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
         return {"plan": candidate.model_dump(), "plan_review": "edited"}
 
     def fetch(state: ScoutState) -> dict:
-        return collect(search_tool, model, state, datetime.fromisoformat(state["as_of"]).date())
+        remaining = limit - calls_used(state) if limit else 0
+        search_tool = make_search_tool(mode, app_id, app_key, client, cache_dir=cache_dir, remaining=remaining)
+        # Reserve a page for each potential expansion when the sample is thin.
+        pages = max(1, min(8, limit - MAX_RETRIES)) if limit else 8
+        return collect(search_tool, model, state, date.fromisoformat(state["as_of"]), pages)
 
     def enough_or_broaden(state: ScoutState) -> str:
+        if limit and calls_used(state) >= limit:
+            return "prepare_batches"
         if len(state["postings"]) >= state["plan"]["minimum"]:
             return "prepare_batches"
         if state.get("retries", 0) >= MAX_RETRIES or state["plan"]["days"] >= 90:
@@ -206,6 +227,9 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
             "The hiring outlook uses posting activity as a proxy for employer demand. Candidate supply and time-to-hire are unknown.",
         ]
         if mode == "live":
+            hits = sum(row.get("cached", False) for row in state["searches"])
+            assumptions.append(f"Adzuna requests used: {calls_used(state)} of {limit} allowed per run. "
+                               f"Pages reused from the six-hour cache: {hits}.")
             assumptions.append("Adzuna amounts without period or currency fields use the annual rate and local market currency.")
         if mode == "demo":
             assumptions.insert(0, "This run contains synthetic jobs and cannot support real hiring decisions.")
@@ -237,15 +261,24 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
             else:
                 summary += "The search found too little evidence to compare pay or skills."
             if metrics["skills"]:
-                top = metrics["skills"][0]
-                summary += f" {top['name']} led the sample with {top['postings']} mentions."
+                count = metrics["skills"][0]["postings"]
+                tied = [row["name"] for row in metrics["skills"] if row["postings"] == count]
+                if count == 1:
+                    summary += " No skill appeared in more than one posting."
+                elif len(tied) == 1:
+                    summary += f" {tied[0]} appeared most often, in {count} postings."
+                elif len(tied) <= 4:
+                    names = ", ".join(tied[:-1]) + " and " + tied[-1]
+                    summary += f" {names} each appeared in {count} postings."
+                else:
+                    summary += f" The most common skills each appeared in {count} postings."
         title = market.role
         if market.seniority and normalize(market.seniority) not in normalize(title):
             title = f"{market.seniority} {title}"
         output = Brief(
             market=market, summary=summary, insights=insights,
             recommendations=Recommendations(title=title, salary_band=band,
-                                            skills=[row["name"] for row in metrics["skills"][:5]]),
+                                            skills=[row["name"] for row in metrics["skills"][:5] if row["postings"] >= 2]),
             outlook=outlook, metrics=metrics, evidence=evidence,
             run_notes=RunNotes(mode=mode, source=source, as_of=today, postings_analysed=len(jobs),
                                plan=SearchPlan.model_validate(state["plan"]),

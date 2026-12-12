@@ -70,7 +70,7 @@ function render(result, request) {
   }
   dialog.close();
   active = result;
-  display(brief);
+  display(brief, result.snapshot);
   document.title = brief.market.role + " · " + brief.market.location + " | Scout";
   window.scrollTo(0, 0);
 }
@@ -109,8 +109,8 @@ function newSearch() {
     byId("examples").hidden = !demo;
     submit.disabled = !demo && !config.live_enabled;
     byId("mode-note").textContent = demo ? "Explore two synthetic markets without API keys." :
-      config.live_enabled ? "Use Adzuna listings and OpenAI analysis." :
-      "Add OPENAI_API_KEY, ADZUNA_APP_ID and ADZUNA_APP_KEY to .env and restart the server.";
+      config.live_enabled ? `Use ${config.provider} with up to ${config.max_calls} Adzuna requests per search. Matching pages are cached for 6 hours.` :
+      "Set the model and Adzuna credentials in .env and restart the server.";
   }
   form.querySelectorAll("[name=mode]").forEach(field => { field.onchange = syncMode; });
   syncMode();
@@ -196,7 +196,12 @@ function history() {
     row.append(info, el("span", item.status === "paused" ? "Resume" : item.status), icon("arrow"));
     body.append(row);
   }
-  body.append(button("Open sample brief", () => execute(() => api("example"))));
+  body.append(el("p", "Saved Adzuna samples · No API requests", "helper"));
+  for (const [id, title] of [["clear", "Data Analyst · Bangalore"], ["ambiguous", "Software Engineer · Austin"]]) {
+    const row = button("", () => execute(() => api("example?case=" + id)), "past");
+    row.append(el("strong", title), el("span", id === "clear" ? "Direct" : "Clarified"), icon("arrow"));
+    body.append(row);
+  }
 }
 function download(type) {
   const name = active.brief.market.role.toLowerCase().replace(/[^a-z0-9]+/g, "-");

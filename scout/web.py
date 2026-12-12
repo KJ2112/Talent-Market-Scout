@@ -1,6 +1,6 @@
 from contextlib import asynccontextmanager
 import logging
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import FastAPI, HTTPException
@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, ValidationError
 from scout.render import markdown
 from scout.models import Brief, HiringRequest, Mode, SearchPlan
 from scout.service import RunConflict, ScoutService
-from scout.settings import ConfigurationError, ROOT, credentials, default_mode
+from scout.settings import ConfigurationError, ROOT, credentials, default_mode, provider, call_limit
 
 STATIC = ROOT / "scout" / "static"
 log = logging.getLogger(__name__)
@@ -68,7 +68,8 @@ def configuration():
         credentials()
     except ConfigurationError:
         return {"live_enabled": False, "mode": "demo"}
-    return {"live_enabled": True, "mode": default_mode()}
+    return {"live_enabled": True, "mode": default_mode(), "max_calls": call_limit(),
+            "provider": "Gemini" if provider() == "gemini" else "OpenAI"}
 
 
 @app.post("/api/runs")
@@ -104,8 +105,8 @@ def save_preferences(profile: UUID, preference: CurrencyPreference):
 
 
 @app.get("/api/example")
-def example():
-    source = ROOT / "samples" / "clear" / "brief.json"
+def example(case: Literal["clear", "ambiguous"] = "clear"):
+    source = ROOT / "samples" / case / "brief.json"
     brief = Brief.model_validate_json(source.read_text(encoding="utf-8"))
-    return {"status": "complete", "mode": "demo", "brief": brief.model_dump(mode="json"),
+    return {"status": "complete", "mode": brief.run_notes.mode, "snapshot": True, "brief": brief.model_dump(mode="json"),
             "markdown": markdown(brief)}

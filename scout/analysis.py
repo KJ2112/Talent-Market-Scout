@@ -50,6 +50,11 @@ def literal_skills(posting: Posting) -> list[str]:
             if any(mentioned(alias, snippet) for alias in aliases)]
 
 
+SKILL_CASE = {"ai": "AI", "llm": "LLM", "llms": "LLMs", "ml": "ML", "nlp": "NLP",
+              "slm": "SLM", "slms": "SLMs", "api": "API", "apis": "APIs", "ui": "UI",
+              "ux": "UX", "devops": "DevOps", "ci": "CI", "cd": "CD", "saas": "SaaS"}
+
+
 def normalize_skills(row: Posting, suggestions: list[str]) -> list[str]:
     snippet = normalize(row.snippet)
     output = set()
@@ -61,7 +66,7 @@ def normalize_skills(row: Posting, suggestions: list[str]) -> list[str]:
         if canonical and any(mentioned(alias, snippet) for alias in [canonical, *SKILL_ALIASES[canonical]]):
             output.add(DISPLAY[canonical])
         elif not canonical and mentioned(label, snippet):
-            output.add(key.title())
+            output.add(" ".join(SKILL_CASE.get(word, word.title()) for word in key.split()))
     return sorted(output)
 
 
@@ -163,7 +168,8 @@ def analyse(
             f"{salary_count} comparable pay records in {market.currency or 'the requested currency'}. "
             "At least 5 are needed to recommend a band.", list(pay), salary_count / (count or 1)))
     for row in skill_counts[:5]:
-        insights.append(insight(f"{row.name} appeared in {row.postings} postings.",
+        noun = "posting" if row.postings == 1 else "postings"
+        insights.append(insight(f"{row.name} appeared in {row.postings} {noun}.",
                                 [key for key, items in skills.items() if row.name in items],
                                 row.postings / (count or 1)))
     if len(now) >= 45 and len(employer_counts) >= 8:

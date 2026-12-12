@@ -145,6 +145,8 @@ p { font-size: 14px; line-height: 1.6; margin: 10px 0; }
 .listing strong, .past strong { display: block; font-weight: 600; }
 .listing[open] { padding-bottom: 18px; }
 .listing[open] summary svg { transform: rotate(180deg); }
+#source a { color: inherit; }
+.listing .attribution { display: inline-block; min-width: 116px; line-height: 23px; }
 .listing a { margin-left: 14px; }
 .table-tools { margin-bottom: 17px; justify-content: start; flex-wrap: wrap; }
 .table-tools input { max-width: 360px; }

@@ -1,5 +1,8 @@
 from datetime import date
+from hashlib import sha256
 import math
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 import re
 import time
 from urllib.parse import urlparse
@@ -37,7 +40,8 @@ def parse_posting(raw: dict, country: str) -> Posting | None:
     url = str(raw.get("redirect_url") or "")
     try:
         parsed = urlparse(url)
-        url = url if parsed.scheme in {"http", "https"} and parsed.hostname else ""
+        url = (parsed._replace(query="", fragment="").geturl()
+               if parsed.scheme in {"http", "https"} and parsed.hostname and not parsed.username else "")
     except ValueError:
         url = ""
     period = normalize(str(raw.get("salary_period") or "annual"))
@@ -62,29 +66,30 @@ def parse_posting(raw: dict, country: str) -> Posting | None:
 
 
 def adzuna_search(
-    query: Query, app_id: str, app_key: str, client: httpx.Client, sleep=time.sleep
+    query: Query, app_id: str, app_key: str, client: httpx.Client, sleep=time.sleep, *, attempts=3
 ) -> FetchResult:
     params = {
         "app_id": app_id, "app_key": app_key, "results_per_page": PAGE_SIZE,
         "what": query.title, "where": query.location, "max_days_old": query.days,
-        "sort_by": "date", "content-type": "application/json",
+        "content-type": "application/json",
     }
     url = f"https://api.adzuna.com/v1/api/jobs/{query.country}/search/{query.page}"
     issue = ""
-    for attempt in range(3):
+    for attempt in range(attempts):
         delay = 0.5 * 2**attempt
         try:
             response = client.get(url, params=params)
             if response.status_code == 200:
                 data = response.json()
                 if not isinstance(data, dict) or not isinstance(data.get("results"), list):
-                    return FetchResult(query=query, issue="Adzuna returned an unexpected response.")
+                    return FetchResult(query=query, attempts=attempt + 1, issue="Adzuna returned an unexpected response.")
                 rows = [
                     item for raw in data["results"] if isinstance(raw, dict)
                     if (item := parse_posting(raw, query.country)) is not None
                 ]
                 count = data.get("count")
-                return FetchResult(query=query, postings=rows, provider_count=count if type(count) is int else None)
+                return FetchResult(query=query, attempts=attempt + 1, postings=rows,
+                                   provider_count=count if type(count) is int else None)
             issue = f"Adzuna returned HTTP {response.status_code}."
             if response.status_code not in TRANSIENT:
                 break
@@ -99,12 +104,45 @@ def adzuna_search(
         except ValueError:
             issue = "Adzuna returned invalid JSON."
             break
-        if attempt < 2:
+        if attempt + 1 < attempts:
             sleep(delay)
-    return FetchResult(query=query, issue=issue)
+    return FetchResult(query=query, attempts=attempt + 1, issue=issue)
 
 
-def make_search_tool(mode: Mode, app_id="", app_key="", client: httpx.Client | None = None):
+CACHE_SECONDS = 6 * 3600
+
+
+def make_search_tool(mode: Mode, app_id="", app_key="", client: httpx.Client | None = None,
+                     *, cache_dir: Path | None = None, remaining: int = 3):
+    # One closure per fetch node. The checkpoint carries previous attempts across rounds.
+    def load_page(query: Query) -> FetchResult:
+        nonlocal remaining
+        if client is None:
+            raise RuntimeError("Live job search needs an HTTP client.")
+        path = None
+        if cache_dir:
+            cache_key = f"{app_id}|{PAGE_SIZE}|{query.model_dump_json().casefold()}"
+            path = cache_dir / (sha256(cache_key.encode()).hexdigest() + ".json")
+            try:
+                if 0 <= time.time() - path.stat().st_mtime < CACHE_SECONDS:
+                    saved = FetchResult.model_validate_json(path.read_bytes())
+                    return saved.model_copy(update={"query": query, "cached": True, "attempts": 0})
+            except (OSError, ValueError):
+                pass
+        if remaining <= 0:
+            return FetchResult(query=query, issue="Adzuna request limit reached for this run.")
+        result = adzuna_search(query, app_id, app_key, client, attempts=min(3, remaining))
+        remaining -= result.attempts
+        if path and not result.issue:
+            try:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with NamedTemporaryFile(dir=cache_dir, delete=False) as tmp:
+                    tmp.write(result.model_dump_json().encode())
+                Path(tmp.name).replace(path)
+            except OSError:
+                pass  # A read-only filesystem should not discard a successful response.
+        return result
+
     @tool("search_jobs", args_schema=Query)
     def search_jobs(title: str, location: str, country: str, days: int, page: int) -> dict:
         """Search one page of jobs for the supplied role title, geography and posting age."""
@@ -113,7 +151,5 @@ def make_search_tool(mode: Mode, app_id="", app_key="", client: httpx.Client | N
             return FetchResult(query=query, issue="Unsupported Adzuna market.").model_dump(mode="json")
         if mode == "demo":
             return demo_search(query).model_dump(mode="json")
-        if client is None:
-            raise RuntimeError("Live job search needs an HTTP client.")
-        return adzuna_search(query, app_id, app_key, client).model_dump(mode="json")
+        return load_page(query).model_dump(mode="json")
     return search_jobs

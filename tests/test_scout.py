@@ -93,7 +93,7 @@ def test_large_market_parallel_merge(monkeypatch):
         start = (args["page"] - 1) * 50
         return {"query": args, "provider_count": len(jobs), "postings": jobs[start:start + 50]}
 
-    monkeypatch.setattr("scout.graph.make_search_tool", lambda *args: SimpleNamespace(invoke=fetch))
+    monkeypatch.setattr("scout.graph.make_search_tool", lambda *args, **kwargs: SimpleNamespace(invoke=fetch))
     graph = build_graph("demo", InMemorySaver())
     state = graph.invoke(initial_state(HiringRequest(role="Data Analyst", location="Bangalore"), "demo"),
                          {"configurable": {"thread_id": "large"}, "max_concurrency": 4})
@@ -155,10 +155,12 @@ def test_timeout_is_bounded():
 
 def test_web_placeholder_keys_and_resume(monkeypatch, tmp_path):
     monkeypatch.setenv("SCOUT_DB", str(tmp_path / "app.db"))
+    monkeypatch.setenv("SCOUT_PROVIDER", "gemini")
+    monkeypatch.setenv("GEMINI_API_KEY", "your_gemini_api_key")
     monkeypatch.setenv("OPENAI_API_KEY", "your_openai_api_key")
     with TestClient(app) as client:
         assert client.get("/api/config").json()["live_enabled"] is False
-        assert client.get("/api/example").json()["brief"]["run_notes"]["mode"] == "demo"
+        assert client.get("/api/example").json()["snapshot"] is True
         payload = {"mode": "live", "request": {"role": "Engineer", "location": "Texas"}}
         assert client.post("/api/runs", json=payload).status_code == 400
         payload["mode"] = "demo"
@@ -204,3 +206,117 @@ def test_live_tool_routing_and_model_fallback():
     assert state["brief"]["recommendations"]["salary_band"]["median"] == 1000000
     assert state["brief"]["metrics"]["skills"][0]["postings"] == 28
     assert state["batches"][0]["fallback"]
+
+
+def test_call_limit_includes_transport_retries(monkeypatch):
+    monkeypatch.setenv("ADZUNA_MAX_CALLS", "2")
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(503)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        graph = build_graph("live", InMemorySaver(), client=client)
+        out = graph.invoke(initial_state(HiringRequest(role="Data Analyst", location="Bangalore"), "live"),
+                           {"configurable": {"thread_id": "test-budget"}})
+    assert len(calls) == 2
+    assert out["searches"][0]["attempts"] == 2
+    assert out["searches"][0]["issue"] and not out["postings"]
+
+
+def test_repeated_query_after_restart_uses_disk_cache(tmp_path):
+    from scout.jobs import make_search_tool
+    import os
+
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(200, json={"results": [
+            {"id": "421", "title": "Analyst", "redirect_url": "https://www.adzuna.in/details/421?app_key=private"}
+        ]})
+
+    args = dict(title="Analyst", location="Bangalore", country="in", days=30, page=1)
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        def lookup():
+            tool = make_search_tool("live", "app", "private", client, cache_dir=tmp_path, remaining=1)
+            return tool.invoke(args)
+
+        assert lookup()["attempts"] == 1
+        result = lookup()
+        assert result["cached"] and result["attempts"] == 0 and len(calls) == 1
+        cached = next(tmp_path.glob("*.json"))
+        assert "private" not in cached.read_text()
+        os.utime(cached, (0, 0))
+        assert lookup()["attempts"] == 1 and len(calls) == 2
+
+
+def test_live_thin_market_broadens_within_budget(monkeypatch):
+    monkeypatch.setenv("ADZUNA_MAX_CALLS", "3")
+    days = []
+
+    def handle(request):
+        days.append(int(request.url.params["max_days_old"]))
+        return httpx.Response(200, json={"results": []})
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        graph = build_graph("live", InMemorySaver(), client=client)
+        out = graph.invoke(initial_state(HiringRequest(role="Data Analyst", location="Bangalore"), "live"),
+                           {"configurable": {"thread_id": "thin"}})
+    assert days == [30, 60, 90] and out["retries"] == 2
+
+
+@pytest.mark.parametrize("provider", ["gemini", "openai"])
+def test_credentials_are_scoped_to_provider(provider, monkeypatch, service):
+    monkeypatch.setenv("SCOUT_PROVIDER", provider)
+    for name in ("GEMINI_API_KEY", "OPENAI_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY"):
+        monkeypatch.setenv(name, f"fake-{name}")
+    captured = {}
+    monkeypatch.setattr("scout.service.ChatOpenAI", lambda **opts: captured.update(opts))
+    service.graph("live")
+    assert captured["api_key"] == "fake-" + provider.upper() + "_API_KEY"
+    assert httpx.URL(captured["base_url"]).host == (
+        "generativelanguage.googleapis.com" if provider == "gemini" else "api.openai.com")
+
+
+def test_invalid_model_call_cannot_crowd_out_a_valid_call():
+    from scout.intake import baseline
+    from scout.models import SearchPlan
+    from scout.research import choose_queries
+
+    market = baseline(HiringRequest(role="Software Engineer", location="Austin")).market
+    plan = SearchPlan(titles=["Application Developer"], days=90, target=50, minimum=25)
+    option = dict(title="Application Developer", location="Austin, Texas", country="us", days=90, page=1)
+    response = SimpleNamespace(tool_calls=[
+        {"name": "search_jobs", "args": {"invalid": 1}},
+        {"name": "search_jobs", "args": dict(option, location="Houston")},
+        {"name": "search_jobs", "args": option},
+    ])
+    model = SimpleNamespace(bind_tools=lambda *a, **k: SimpleNamespace(invoke=lambda _: response))
+    queries, issue = choose_queries(SimpleNamespace(name="search_jobs"), model, market, plan, set())
+    assert not issue and [q.model_dump() for q in queries] == [option]
+
+
+@pytest.mark.parametrize("case,expected_questions", [("clear", 0), ("ambiguous", 2)])
+def test_saved_examples_have_traceable_evidence(case, expected_questions, tmp_path, monkeypatch):
+    from scout.settings import ROOT
+    from scout.models import Brief
+    from scout.render import markdown
+
+    monkeypatch.setenv("SCOUT_DB", str(tmp_path / "examples.db"))
+    with TestClient(app) as client:
+        data = client.get("/api/example", params={"case": case}).json()
+    assert data["snapshot"] and data["mode"] == "live"
+    brief = Brief.model_validate(data["brief"])
+    folder = ROOT / "samples" / case
+    assert markdown(brief) == (folder / "brief.md").read_text(encoding="utf-8")
+    history = json.loads((folder / "interaction.json").read_text(encoding="utf-8"))
+    assert history["clarifications"] == brief.run_notes.model_dump()["clarifications"]
+    assert len(history["clarifications"]) == expected_questions
+    ids = {row["id"] for row in brief.evidence}
+    assert len(ids) == len(brief.evidence) == brief.run_notes.postings_analysed
+    assert all(row["url"] and row["id"].startswith("adzuna-") for row in brief.evidence)
+    for item in brief.insights:
+        assert set(item.evidence_ids) <= ids
+        assert len(set(item.evidence_ids)) == item.postings

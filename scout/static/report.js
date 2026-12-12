@@ -146,6 +146,10 @@ function overview(brief, showRows) {
   pay.append(el("small", "Suggested annual band"), el("strong", band
     ? money(band.low, band.currency) + " – " + money(band.high, band.currency) : "Insufficient pay data"));
   action.append(title, pay);
+  if (band) {
+    const hint = band.sample_size < 10 ? " Treat this range as preliminary." : "";
+    action.append(el("p", "Based on " + band.sample_size + " comparable salaries." + hint, "muted"));
+  }
   if (rec.skills.length) action.append(el("p", "Lead the job description with " +
     new Intl.ListFormat("en").format(rec.skills) + "."));
   action.append(el("p", brief.outlook.reason, "muted"));
@@ -192,6 +196,11 @@ function postings(brief, rows, label, clear) {
       if (raw) details.append(el("p", (job.salary_predicted ? "Estimated" : "Listed") + " pay · " +
         job.salary_currency + " " + raw + " / " + job.salary_period, "muted"));
       details.append(el("small", job.id));
+      if (brief.run_notes.mode === "live") {
+        const attribution = el("a", "Adzuna", "attribution");
+        Object.assign(attribution, {href: "https://www.adzuna.co.uk/", target: "_blank", rel: "noopener noreferrer"});
+        details.append(attribution);
+      }
       if (job.url && /^https?:\/\//i.test(job.url)) {
         const a = el("a", "Open posting ↗");
         Object.assign(a, {href: job.url, target: "_blank", rel: "noopener noreferrer"});
@@ -225,7 +234,7 @@ function notes(brief) {
     const q = search.query;
     const line = el("div", null, "log");
     line.append(el("strong", q.title), el("span", q.location + " · " + q.days + " days · Page " + q.page),
-      el("span", search.issue || search.returned + " returned"));
+      el("span", search.issue || search.returned + " returned" + (search.cached ? " · Cached" : "")));
     log.append(line);
   }
   const assumptions = box("Method and limitations");
@@ -235,11 +244,17 @@ function notes(brief) {
   return grid;
 }
 
-export function display(brief) {
+export function display(brief, snapshot = false) {
   const {market, metrics, recommendations, run_notes: run, evidence} = brief;
   const count = evidence.length;
   byId("role").textContent = market.role;
-  byId("source").textContent = run.mode === "demo" ? "Demo data" : "Adzuna";
+  const source = byId("source");
+  source.textContent = "Demo data";
+  if (run.mode === "live") {
+    const link = el("a", "The Adzuna API");
+    Object.assign(link, {href: "https://www.adzuna.co.uk/", target: "_blank", rel: "noopener noreferrer"});
+    source.replaceChildren(...(snapshot ? ["Saved · "] : []), link);
+  }
   const country = new Intl.DisplayNames(["en"], {type: "region"}).of(market.country.toUpperCase());
   const place = market.location.includes(",") || market.location.toLowerCase() === country.toLowerCase()
     ? market.location : market.location + ", " + country;

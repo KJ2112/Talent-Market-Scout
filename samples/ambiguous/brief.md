@@ -1,55 +1,54 @@
 # Software Engineer in Austin, Texas
 
-> Synthetic fixture data · As of 2026-12-01
+> [The Adzuna API](https://www.adzuna.co.uk/) · As of 2026-12-12
 
-The search found 34 matching synthetic postings for Software Engineer in Austin, Texas. Median annual pay was USD 125,008 across 23 comparable postings. Python led the sample with 32 mentions.
+The search found 24 matching Adzuna postings for Software Engineer in Austin, Texas. Median annual pay was USD 168,361 across 10 comparable postings. .NET, AWS, DevOps and TypeScript each appeared in 2 postings.
 
 ## Evidence-backed insights
 
 | Finding | Confidence | Postings |
 | --- | --- | ---: |
-| 34 unique, relevant postings matched the search. | High | 34 |
-| 13 of 34 dated postings were listed in the last 14 days. | High | 34 |
-| 23 of 34 postings disclosed pay (68%). | High | 34 |
-| The most active named employers were Juniper Works (10), Barton Systems (9), Clearfork Cloud (5). | Medium | 24 |
-| Median annual pay was USD 125,008. The middle 50% was USD 113,000–141,000. | Medium | 23 |
-| Python appeared in 32 postings. | High | 32 |
-| AWS appeared in 21 postings. | Medium | 21 |
-| Docker appeared in 18 postings. | Medium | 18 |
-| PostgreSQL appeared in 17 postings. | Medium | 17 |
-| TypeScript appeared in 17 postings. | Medium | 17 |
+| 24 unique, relevant postings matched the search. | Medium | 24 |
+| 11 of 24 dated postings were listed in the last 14 days. | Medium | 24 |
+| 10 of 24 postings disclosed pay (42%). | Medium | 24 |
+| The most active named employers were Oracle (3), CLEAR (2), IBM (2). | Low | 7 |
+| Median annual pay was USD 168,361. The middle 50% was USD 138,750–197,000. | Medium | 10 |
+| .NET appeared in 2 postings. | Low | 2 |
+| AWS appeared in 2 postings. | Low | 2 |
+| DevOps appeared in 2 postings. | Low | 2 |
+| TypeScript appeared in 2 postings. | Low | 2 |
+| AI Application Dev appeared in 1 posting. | Low | 1 |
 
 ## Recommendations
 
 - **Job title** Software Engineer
-- **Annual salary band** USD 113,000–141,000 (23 comparable postings)
-- **Skills to lead with** Python, AWS, Docker, PostgreSQL, TypeScript
+- **Annual salary band** USD 138,750–197,000 (10 comparable postings)
+- **Skills to lead with** .NET, AWS, DevOps, TypeScript
 
 ## Hiring outlook
 
-**Favourable** · Only 13 of 34 dated postings are recent; lower observed competition is directional because candidate supply is unknown.
+**Favourable** · Only 11 of 24 dated postings are recent; lower observed competition is directional because candidate supply is unknown.
 
 ## Run notes
 
-- Analysed 34 postings. Analysis batches — 1. Search expansions — 1. Plan review skipped.
+- Analysed 24 postings. Analysis batches — 1. Search expansions — 2. Plan review skipped.
 - Q: What kind of role are you hiring for, such as Software Engineer or Civil Engineer? A: Software Engineer
 - Q: Which city and country should I search, or should the search cover a whole region? A: Austin, Texas
-- This run contains synthetic jobs and cannot support real hiring decisions.
 - Counts describe the deduplicated sample. Query totals may overlap.
 - Salary uses employer-disclosed range midpoints or single available bounds. Hourly, weekly and monthly pay are annualised using 2,080 hours, 52 weeks and 12 months. Only matching currencies count.
 - Work mode and seniority filters require explicit signals when applied. Skills reflect available listing snippets.
 - The hiring outlook uses posting activity as a proxy for employer demand. Candidate supply and time-to-hire are unknown.
+- Adzuna requests used: 0 of 3 allowed per run. Pages reused from the six-hour cache: 3.
+- Adzuna amounts without period or currency fields use the annual rate and local market currency.
+- Sparse sample: 24 relevant postings after 2 broadened searches. Treat findings as directional.
 
 ### Search log
 
 | Title | Location | Lookback | Page | Returned | Provider total | Issue |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| Software Engineer | Austin, Texas | 30d | 1 | 25 | 25 | — |
-| Software Developer | Austin, Texas | 30d | 1 | 5 | 5 | — |
-| Application Developer | Austin, Texas | 30d | 1 | 5 | 5 | — |
-| Software Engineer | Austin, Texas | 60d | 1 | 35 | 35 | — |
-| Software Developer | Austin, Texas | 60d | 1 | 7 | 7 | — |
-| Application Developer | Austin, Texas | 60d | 1 | 7 | 7 | — |
+| Software Engineer | Austin, Texas | 30d | 1 | 50 | 1052 | — |
+| Software Developer | Austin, Texas | 60d | 1 | 50 | 1382 | — |
+| Application Developer | Austin, Texas | 90d | 1 | 50 | 986 | — |
 
 ### Posting evidence
 
@@ -57,15 +56,15 @@ The JSON export maps each insight to its exact posting IDs.
 
 | ID | Title | Employer | Posted | Source |
 | --- | --- | --- | --- | --- |
-| demo-us-001 | Software Engineer | Brightwave | 2026-12-01 | — |
-| demo-us-032 | Software Engineer | Mesa Logic | 2026-11-30 | — |
-| demo-us-017 | Software Engineer | Barton Systems | 2026-11-29 | — |
-| demo-us-002 | Software Engineer | Longhorn Software | 2026-11-28 | — |
-| demo-us-033 | Software Engineer | Barton Systems | 2026-11-27 | — |
-| demo-us-018 | Software Engineer | Barton Systems | 2026-11-26 | — |
-| demo-us-003 | Software Engineer | Juniper Works | 2026-11-25 | — |
-| demo-us-034 | Software Engineer | Brightwave | 2026-11-24 | — |
-| demo-us-019 | Software Engineer | Juniper Works | 2026-11-23 | — |
-| demo-us-004 | Software Engineer | Juniper Works | 2026-11-22 | — |
-| demo-us-020 | Software Developer | Clearfork Cloud | 2026-11-20 | — |
-| demo-us-005 | Software Developer | Juniper Works | 2026-11-19 | — |
+| adzuna-us-5996272974 | Confluent - Staff Software Engineer - Infrastructure | IBM | 2026-12-09 | [Listing](https://www.adzuna.com/land/ad/5996272974) |
+| adzuna-us-5996272946 | Confluent Senior Software Engineer II, Secure Compute | IBM | 2026-12-09 | [Listing](https://www.adzuna.com/land/ad/5996272946) |
+| adzuna-us-5975947797 | Software Engineer | Jobot | 2026-11-23 | [Listing](https://www.adzuna.com/land/ad/5975947797) |
+| adzuna-us-5994422570 | Principal Software Engineer | Jobot | 2026-12-08 | [Listing](https://www.adzuna.com/land/ad/5994422570) |
+| adzuna-us-5964988857 | Software Engineer | h2o.ai | 2026-11-13 | [Listing](https://www.adzuna.com/details/5964988857) |
+| adzuna-us-5980531765 | Software Engineer | webAI | 2026-11-27 | [Listing](https://www.adzuna.com/land/ad/5980531765) |
+| adzuna-us-5966895741 | Software Engineer | Sustainment | 2026-11-15 | [Listing](https://www.adzuna.com/details/5966895741) |
+| adzuna-us-5968756436 | Software Engineer | Legible Policy | 2026-11-17 | [Listing](https://www.adzuna.com/details/5968756436) |
+| adzuna-us-5992379691 | Software Engineer | Wert Group | 2026-12-06 | [Listing](https://www.adzuna.com/details/5992379691) |
+| adzuna-us-5995042698 | Full Stack Software Developer (part-time work from home) - AI Trainer | DataAnnotation | 2026-12-08 | [Listing](https://www.adzuna.com/land/ad/5995042698) |
+| adzuna-us-5981041986 | Software Developer | Experis | 2026-11-27 | [Listing](https://www.adzuna.com/details/5981041986) |
+| adzuna-us-5995890529 | Software Developer 3 | Oracle | 2026-12-09 | [Listing](https://www.adzuna.com/details/5995890529) |

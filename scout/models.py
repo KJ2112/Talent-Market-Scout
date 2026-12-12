@@ -95,6 +95,8 @@ class FetchResult(BaseModel):
     postings: list[Posting] = Field(default_factory=list)
     provider_count: int | None = None
     issue: str = ""
+    attempts: int = 0
+    cached: bool = False
 
 
 class PostingSkills(BaseModel):

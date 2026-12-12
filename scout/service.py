@@ -13,7 +13,7 @@ from langgraph.store.sqlite import SqliteStore
 from scout.graph import build_graph, initial_state
 from scout.models import Brief, HiringRequest, Mode, SearchPlan
 from scout.render import markdown
-from scout.settings import ROOT, credentials
+from scout.settings import ROOT, credentials, provider
 
 
 class RunConflict(ValueError):
@@ -52,12 +52,18 @@ class ScoutService:
 
     def graph(self, mode: Mode):
         if mode not in self.graphs:
-            openai, app_id, app_key = credentials()
-            model = ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"), api_key=openai,
-                               temperature=0, timeout=18, max_retries=0)
-            self.client = httpx.Client(timeout=httpx.Timeout(8.0, connect=4.0))
+            key, app_id, app_key = credentials()
+            gemini = provider() == "gemini"
+            name = (os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite") if gemini
+                    else os.getenv("OPENAI_MODEL", "gpt-4.1-mini"))
+            endpoint = ("https://generativelanguage.googleapis.com/v1beta/openai/" if gemini
+                        else "https://api.openai.com/v1/")
+            model = ChatOpenAI(model=name, api_key=key, base_url=endpoint,
+                               temperature=0, timeout=45, max_retries=0)
+            self.client = httpx.Client(timeout=httpx.Timeout(18.0, connect=8.0))
             self.graphs[mode] = build_graph(mode, self.checkpointer, model=model, client=self.client,
-                                            app_id=app_id, app_key=app_key, store=self.store)
+                                            app_id=app_id, app_key=app_key, store=self.store,
+                                            cache_dir=ROOT / ".scout" / "adzuna")
         return self.graphs[mode]
 
     @staticmethod

@@ -8,9 +8,10 @@ def cell(value: str) -> str:
 def markdown(brief: Brief) -> str:
     notes = brief.run_notes
     rec = brief.recommendations
+    attribution = "[The Adzuna API](https://www.adzuna.co.uk/)" if notes.mode == "live" else notes.source
     lines = [
         f"# {brief.market.role} in {brief.market.location}", "",
-        f"> {notes.source} · As of {notes.as_of.isoformat()}", "", brief.summary, "",
+        f"> {attribution} · As of {notes.as_of.isoformat()}", "", brief.summary, "",
         "## Evidence-backed insights", "",
         "| Finding | Confidence | Postings |", "| --- | --- | ---: |",
         *[f"| {cell(i.finding)} | {i.confidence} | {i.postings} |" for i in brief.insights], "",
