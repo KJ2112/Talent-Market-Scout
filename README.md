@@ -2,7 +2,7 @@
 
 Scout turns a job title and location into a hiring brief. A recruiter can inspect the postings behind a skill, compare annual pay, and see which employers are hiring. The same LangGraph workflow powers the browser and CLI.
 
-[2:24 walkthrough](demo/Scout-Walkthrough.mp4) · [Design write-up](WRITEUP.md) · [Bangalore sample](samples/clear/brief.md) · [Austin sample](samples/ambiguous/brief.md)
+[Architecture](WRITEUP.md) · [Data Analyst in Bangalore](samples/clear/brief.md) · [Software Engineer in Austin](samples/ambiguous/brief.md)
 
 ![Scout displaying a synthetic Data Analyst market in Bangalore](demo/Scout-preview.jpg)
 
@@ -16,14 +16,12 @@ cp -n .env.example .env
 uv run uvicorn scout.web:app --host 127.0.0.1 --port 8000
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000). The first screen shows a **synthetic** example. Select **New search** to start a fresh run.
+Open [localhost:8000](http://127.0.0.1:8000). The app starts in demo mode with two **synthetic** markets. The fixtures are dated 1 December 2026. Searches outside these markets may return no matches.
 
-| Request | What to try |
+| Search | Result |
 | --- | --- |
-| Data Analyst · Bangalore | Run directly. Select SQL to inspect its 49 supporting postings. Select a salary bar to examine a pay interval. |
-| Engineer · Texas | Enable plan review. Answer Software Engineer and Austin, Texas. Approve the plan and open Run notes to see why the window expanded. |
-
-Demo mode has fixtures for those two markets. Other combinations can produce an empty sample. The fixtures are reproducible as of 1 December 2026. They illustrate the workflow and carry no real hiring evidence.
+| Data Analyst in Bangalore | The request is specific enough to run immediately. Of 58 matching postings, 49 mention SQL and 40 include comparable salaries. Each skill and pay interval links to the underlying ads. |
+| Engineer in Texas | Scout asks for the specialty and city. With Software Engineer and Austin selected, it widens the search window once and finds 34 postings. [See the clarification exchange](samples/ambiguous/interaction.json). |
 
 ## Use real postings
 
