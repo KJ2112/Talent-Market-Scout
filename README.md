@@ -1,5 +1,7 @@
 # Scout · Talent Market Intelligence
 
+**Live app:** [talent-market-scout-k8nu.onrender.com](https://talent-market-scout-k8nu.onrender.com/) · Free Render service may take about a minute to wake after inactivity.
+
 Scout turns a job title and location into a hiring brief. A recruiter can inspect the postings behind a skill, compare annual pay, and see which employers are hiring. The same LangGraph workflow powers the browser and CLI.
 
 [Architecture](WRITEUP.md) · [Data Analyst in Bangalore](samples/clear/brief.md) · [Software Engineer in Austin](samples/ambiguous/brief.md)
