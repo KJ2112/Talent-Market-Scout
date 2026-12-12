@@ -1,0 +1,11 @@
+.env
+.venv/
+.uv-cache/
+.uv-python/
+.scout/
+__pycache__/
+.pytest_cache/
+.DS_Store
+Joveo_Talent_Agent_Assessment.pdf
+Scout-Submission.zip
+Scout.bundle
