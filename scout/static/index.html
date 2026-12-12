@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a3434">
+  <title>Scout · Talent market brief</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap navigation">
+      <button id="home" aria-label="Scout sample brief" class="brand">
+        <span class="compass"></span>Scout
+      </button>
+      <div class="nav-actions">
+        <button id="history" class="ghost"><span data-icon="history"></span>History</button>
+        <button id="new" class="primary"><span data-icon="plus"></span>New search</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div id="error" role="alert" hidden></div>
+    <section class="hero">
+      <canvas id="terrain" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <div class="eyebrow">Market brief <span id="source"></span></div>
+        <h1 id="role">Talent Market Scout</h1>
+        <div id="metadata"></div>
+      </div>
+      <details id="export">
+        <summary><span data-icon="download"></span>Export<span data-icon="chevron"></span></summary>
+        <div class="menu">
+          <button id="markdown"><span data-icon="file"></span>Markdown</button>
+          <button id="json"><span data-icon="code"></span>JSON data</button>
+          <button id="print"><span data-icon="printer"></span>Print / PDF</button>
+        </div>
+      </details>
+    </section>
+    <section class="stats" aria-label="Key market figures"></section>
+    <nav class="tabs" aria-label="Brief sections">
+      <button data-tab="overview" aria-current="page"><span data-icon="grid"></span>Overview</button>
+      <button data-tab="evidence"><span data-icon="layers"></span>Postings <span id="count"></span></button>
+      <button data-tab="notes"><span data-icon="route"></span>Run notes</button>
+      <span id="asof"></span>
+    </nav>
+    <div id="content"></div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading">
+      <h2 id="dialog-title"></h2>
+      <button class="close" aria-label="Close" data-icon="close"></button>
+    </div>
+    <div id="dialog-body"></div>
+    <p id="form-error" role="alert" hidden></p>
+  </dialog>
+  <template id="new-search">
+    <form>
+      <fieldset class="switch">
+        <legend>Data source</legend>
+        <label><input type="radio" name="mode" value="demo" checked>Demo data</label>
+        <label><input type="radio" name="mode" value="live">Live Adzuna</label>
+      </fieldset>
+      <p class="helper" id="mode-note"></p>
+      <div class="fields">
+        <label>Job title<input name="role" maxlength="100" placeholder="Data Analyst" autocomplete="off"></label>
+        <label>Location<input name="location" maxlength="100" placeholder="Bangalore, India" autocomplete="off"></label>
+      </div>
+      <div id="examples">
+        <button type="button" data-role="Data Analyst" data-location="Bangalore">Data Analyst · Bangalore</button>
+        <button type="button" data-role="Engineer" data-location="Texas">Engineer · Texas</button>
+      </div>
+      <details class="filters">
+        <summary>Search preferences <span data-icon="chevron"></span></summary>
+        <div class="fields">
+          <label>Seniority<select name="seniority"><option value="">Any level</option><option>Junior</option><option>Mid</option><option>Senior</option><option>Lead</option><option>Staff</option><option>Principal</option></select></label>
+          <label>Work arrangement<select name="work_mode"><option value="any">Any</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="on-site">On-site</option></select></label>
+        </div>
+        <label>Salary currency<input name="currency" maxlength="3" pattern="[A-Za-z]{3}" placeholder="Market default" autocomplete="off"></label>
+        <label class="check"><input name="remember" type="checkbox">Save currency for future searches</label>
+        <label>Additional context<textarea name="details" rows="2" maxlength="500" placeholder="Specialty or geographic scope"></textarea></label>
+      </details>
+      <label class="check"><input name="review_plan" type="checkbox">Review the search plan before fetching</label>
+      <button class="primary" type="submit"><span data-icon="search"></span>Generate brief</button>
+    </form>
+  </template>
+</body>
+</html>

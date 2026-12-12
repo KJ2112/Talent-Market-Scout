@@ -1,0 +1,1314 @@
+{
+  "market": {
+    "role": "Software Engineer",
+    "location": "Austin, Texas",
+    "country": "us",
+    "seniority": "",
+    "work_mode": "any",
+    "currency": "USD"
+  },
+  "summary": "The search found 34 matching synthetic postings for Software Engineer in Austin, Texas. Median annual pay was USD 125,008 across 23 comparable postings. Python led the sample with 32 mentions.",
+  "insights": [
+    {
+      "finding": "34 unique, relevant postings matched the search.",
+      "confidence": "High",
+      "postings": 34,
+      "evidence_ids": [
+        "demo-us-001",
+        "demo-us-032",
+        "demo-us-017",
+        "demo-us-002",
+        "demo-us-033",
+        "demo-us-018",
+        "demo-us-003",
+        "demo-us-034",
+        "demo-us-019",
+        "demo-us-004",
+        "demo-us-020",
+        "demo-us-005",
+        "demo-us-021",
+        "demo-us-006",
+        "demo-us-022",
+        "demo-us-007",
+        "demo-us-023",
+        "demo-us-008",
+        "demo-us-024",
+        "demo-us-009",
+        "demo-us-025",
+        "demo-us-010",
+        "demo-us-026",
+        "demo-us-011",
+        "demo-us-027",
+        "demo-us-012",
+        "demo-us-028",
+        "demo-us-013",
+        "demo-us-029",
+        "demo-us-014",
+        "demo-us-030",
+        "demo-us-015",
+        "demo-us-031",
+        "demo-us-016"
+      ]
+    },
+    {
+      "finding": "13 of 34 dated postings were listed in the last 14 days.",
+      "confidence": "High",
+      "postings": 34,
+      "evidence_ids": [
+        "demo-us-001",
+        "demo-us-032",
+        "demo-us-017",
+        "demo-us-002",
+        "demo-us-033",
+        "demo-us-018",
+        "demo-us-003",
+        "demo-us-034",
+        "demo-us-019",
+        "demo-us-004",
+        "demo-us-020",
+        "demo-us-005",
+        "demo-us-021",
+        "demo-us-006",
+        "demo-us-022",
+        "demo-us-007",
+        "demo-us-023",
+        "demo-us-008",
+        "demo-us-024",
+        "demo-us-009",
+        "demo-us-025",
+        "demo-us-010",
+        "demo-us-026",
+        "demo-us-011",
+        "demo-us-027",
+        "demo-us-012",
+        "demo-us-028",
+        "demo-us-013",
+        "demo-us-029",
+        "demo-us-014",
+        "demo-us-030",
+        "demo-us-015",
+        "demo-us-031",
+        "demo-us-016"
+      ]
+    },
+    {
+      "finding": "23 of 34 postings disclosed pay (68%).",
+      "confidence": "High",
+      "postings": 34,
+      "evidence_ids": [
+        "demo-us-001",
+        "demo-us-032",
+        "demo-us-017",
+        "demo-us-002",
+        "demo-us-033",
+        "demo-us-018",
+        "demo-us-003",
+        "demo-us-034",
+        "demo-us-019",
+        "demo-us-004",
+        "demo-us-020",
+        "demo-us-005",
+        "demo-us-021",
+        "demo-us-006",
+        "demo-us-022",
+        "demo-us-007",
+        "demo-us-023",
+        "demo-us-008",
+        "demo-us-024",
+        "demo-us-009",
+        "demo-us-025",
+        "demo-us-010",
+        "demo-us-026",
+        "demo-us-011",
+        "demo-us-027",
+        "demo-us-012",
+        "demo-us-028",
+        "demo-us-013",
+        "demo-us-029",
+        "demo-us-014",
+        "demo-us-030",
+        "demo-us-015",
+        "demo-us-031",
+        "demo-us-016"
+      ]
+    },
+    {
+      "finding": "The most active named employers were Juniper Works (10), Barton Systems (9), Clearfork Cloud (5).",
+      "confidence": "Medium",
+      "postings": 24,
+      "evidence_ids": [
+        "demo-us-017",
+        "demo-us-033",
+        "demo-us-018",
+        "demo-us-003",
+        "demo-us-019",
+        "demo-us-004",
+        "demo-us-020",
+        "demo-us-005",
+        "demo-us-021",
+        "demo-us-007",
+        "demo-us-023",
+        "demo-us-008",
+        "demo-us-024",
+        "demo-us-009",
+        "demo-us-025",
+        "demo-us-011",
+        "demo-us-012",
+        "demo-us-028",
+        "demo-us-029",
+        "demo-us-014",
+        "demo-us-030",
+        "demo-us-015",
+        "demo-us-031",
+        "demo-us-016"
+      ]
+    },
+    {
+      "finding": "Median annual pay was USD 125,008. The middle 50% was USD 113,000–141,000.",
+      "confidence": "Medium",
+      "postings": 23,
+      "evidence_ids": [
+        "demo-us-032",
+        "demo-us-002",
+        "demo-us-018",
+        "demo-us-003",
+        "demo-us-034",
+        "demo-us-019",
+        "demo-us-004",
+        "demo-us-020",
+        "demo-us-006",
+        "demo-us-022",
+        "demo-us-007",
+        "demo-us-023",
+        "demo-us-008",
+        "demo-us-024",
+        "demo-us-010",
+        "demo-us-026",
+        "demo-us-011",
+        "demo-us-012",
+        "demo-us-028",
+        "demo-us-030",
+        "demo-us-015",
+        "demo-us-031",
+        "demo-us-016"
+      ]
+    },
+    {
+      "finding": "Python appeared in 32 postings.",
+      "confidence": "High",
+      "postings": 32,
+      "evidence_ids": [
+        "demo-us-001",
+        "demo-us-017",
+        "demo-us-002",
+        "demo-us-033",
+        "demo-us-018",
+        "demo-us-003",
+        "demo-us-034",
+        "demo-us-019",
+        "demo-us-004",
+        "demo-us-020",
+        "demo-us-005",
+        "demo-us-021",
+        "demo-us-006",
+        "demo-us-022",
+        "demo-us-007",
+        "demo-us-023",
+        "demo-us-008",
+        "demo-us-024",
+        "demo-us-009",
+        "demo-us-025",
+        "demo-us-010",
+        "demo-us-026",
+        "demo-us-011",
+        "demo-us-027",
+        "demo-us-012",
+        "demo-us-028",
+        "demo-us-013",
+        "demo-us-029",
+        "demo-us-014",
+        "demo-us-030",
+        "demo-us-015",
+        "demo-us-031"
+      ]
+    },
+    {
+      "finding": "AWS appeared in 21 postings.",
+      "confidence": "Medium",
+      "postings": 21,
+      "evidence_ids": [
+        "demo-us-001",
+        "demo-us-032",
+        "demo-us-017",
+        "demo-us-002",
+        "demo-us-033",
+        "demo-us-019",
+        "demo-us-004",
+        "demo-us-020",
+        "demo-us-005",
+        "demo-us-006",
+        "demo-us-007",
+        "demo-us-008",
+        "demo-us-024",
+        "demo-us-025",
+        "demo-us-010",
+        "demo-us-011",
+        "demo-us-027",
+        "demo-us-029",
+        "demo-us-014",
+        "demo-us-030",
+        "demo-us-016"
+      ]
+    },
+    {
+      "finding": "Docker appeared in 18 postings.",
+      "confidence": "Medium",
+      "postings": 18,
+      "evidence_ids": [
+        "demo-us-001",
+        "demo-us-032",
+        "demo-us-002",
+        "demo-us-018",
+        "demo-us-003",
+        "demo-us-004",
+        "demo-us-005",
+        "demo-us-021",
+        "demo-us-006",
+        "demo-us-022",
+        "demo-us-023",
+        "demo-us-008",
+        "demo-us-009",
+        "demo-us-010",
+        "demo-us-026",
+        "demo-us-028",
+        "demo-us-029",
+        "demo-us-016"
+      ]
+    },
+    {
+      "finding": "PostgreSQL appeared in 17 postings.",
+      "confidence": "Medium",
+      "postings": 17,
+      "evidence_ids": [
+        "demo-us-001",
+        "demo-us-032",
+        "demo-us-017",
+        "demo-us-002",
+        "demo-us-018",
+        "demo-us-003",
+        "demo-us-034",
+        "demo-us-019",
+        "demo-us-004",
+        "demo-us-021",
+        "demo-us-022",
+        "demo-us-007",
+        "demo-us-023",
+        "demo-us-024",
+        "demo-us-025",
+        "demo-us-027",
+        "demo-us-029"
+      ]
+    },
+    {
+      "finding": "TypeScript appeared in 17 postings.",
+      "confidence": "Medium",
+      "postings": 17,
+      "evidence_ids": [
+        "demo-us-001",
+        "demo-us-032",
+        "demo-us-003",
+        "demo-us-034",
+        "demo-us-019",
+        "demo-us-004",
+        "demo-us-020",
+        "demo-us-005",
+        "demo-us-021",
+        "demo-us-006",
+        "demo-us-022",
+        "demo-us-007",
+        "demo-us-023",
+        "demo-us-008",
+        "demo-us-012",
+        "demo-us-029",
+        "demo-us-014"
+      ]
+    }
+  ],
+  "recommendations": {
+    "title": "Software Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "annual",
+      "low": 113000,
+      "high": 141000,
+      "median": 125008,
+      "sample_size": 23
+    },
+    "skills": [
+      "Python",
+      "AWS",
+      "Docker",
+      "PostgreSQL",
+      "TypeScript"
+    ]
+  },
+  "outlook": {
+    "label": "Favourable",
+    "reason": "Only 13 of 34 dated postings are recent; lower observed competition is directional because candidate supply is unknown."
+  },
+  "run_notes": {
+    "mode": "demo",
+    "source": "Synthetic fixture data",
+    "as_of": "2026-12-01",
+    "clarifications": [
+      {
+        "question": "What kind of role are you hiring for, such as Software Engineer or Civil Engineer?",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Which city and country should I search, or should the search cover a whole region?",
+        "answer": "Austin, Texas"
+      }
+    ],
+    "postings_analysed": 34,
+    "retries": 1,
+    "batches": 1,
+    "plan_review": "skipped",
+    "plan": {
+      "titles": [
+        "Software Engineer",
+        "Software Developer",
+        "Application Developer"
+      ],
+      "days": 60,
+      "target": 240,
+      "minimum": 25
+    },
+    "assumptions": [
+      "This run contains synthetic jobs and cannot support real hiring decisions.",
+      "Counts describe the deduplicated sample. Query totals may overlap.",
+      "Salary uses employer-disclosed range midpoints or single available bounds. Hourly, weekly and monthly pay are annualised using 2,080 hours, 52 weeks and 12 months. Only matching currencies count.",
+      "Work mode and seniority filters require explicit signals when applied. Skills reflect available listing snippets.",
+      "The hiring outlook uses posting activity as a proxy for employer demand. Candidate supply and time-to-hire are unknown."
+    ],
+    "searches": [
+      {
+        "query": {
+          "title": "Software Engineer",
+          "location": "Austin, Texas",
+          "country": "us",
+          "days": 30,
+          "page": 1
+        },
+        "returned": 25,
+        "provider_count": 25,
+        "issue": ""
+      },
+      {
+        "query": {
+          "title": "Software Developer",
+          "location": "Austin, Texas",
+          "country": "us",
+          "days": 30,
+          "page": 1
+        },
+        "returned": 5,
+        "provider_count": 5,
+        "issue": ""
+      },
+      {
+        "query": {
+          "title": "Application Developer",
+          "location": "Austin, Texas",
+          "country": "us",
+          "days": 30,
+          "page": 1
+        },
+        "returned": 5,
+        "provider_count": 5,
+        "issue": ""
+      },
+      {
+        "query": {
+          "title": "Software Engineer",
+          "location": "Austin, Texas",
+          "country": "us",
+          "days": 60,
+          "page": 1
+        },
+        "returned": 35,
+        "provider_count": 35,
+        "issue": ""
+      },
+      {
+        "query": {
+          "title": "Software Developer",
+          "location": "Austin, Texas",
+          "country": "us",
+          "days": 60,
+          "page": 1
+        },
+        "returned": 7,
+        "provider_count": 7,
+        "issue": ""
+      },
+      {
+        "query": {
+          "title": "Application Developer",
+          "location": "Austin, Texas",
+          "country": "us",
+          "days": 60,
+          "page": 1
+        },
+        "returned": 7,
+        "provider_count": 7,
+        "issue": ""
+      }
+    ]
+  },
+  "metrics": {
+    "employers": [
+      {
+        "name": "Juniper Works",
+        "postings": 10
+      },
+      {
+        "name": "Barton Systems",
+        "postings": 9
+      },
+      {
+        "name": "Clearfork Cloud",
+        "postings": 5
+      },
+      {
+        "name": "Brightwave",
+        "postings": 3
+      },
+      {
+        "name": "Longhorn Software",
+        "postings": 3
+      },
+      {
+        "name": "Sunline Robotics",
+        "postings": 2
+      },
+      {
+        "name": "Blue Oak",
+        "postings": 1
+      },
+      {
+        "name": "Mesa Logic",
+        "postings": 1
+      }
+    ],
+    "employer_count": 8,
+    "skills": [
+      {
+        "name": "Python",
+        "postings": 32
+      },
+      {
+        "name": "AWS",
+        "postings": 21
+      },
+      {
+        "name": "Docker",
+        "postings": 18
+      },
+      {
+        "name": "PostgreSQL",
+        "postings": 17
+      },
+      {
+        "name": "TypeScript",
+        "postings": 17
+      },
+      {
+        "name": "React",
+        "postings": 11
+      },
+      {
+        "name": "Kubernetes",
+        "postings": 9
+      }
+    ],
+    "recent": 13,
+    "dated": 34,
+    "disclosed": 23,
+    "pay_share": 0.6765,
+    "salary_sample": 23
+  },
+  "evidence": [
+    {
+      "id": "demo-us-001",
+      "title": "Software Engineer",
+      "company": "Brightwave",
+      "location": "Austin, Texas",
+      "employer_group": "Brightwave",
+      "description": "Hybrid. Work on inventory forecasting for the Brightwave team. Required skills: Python, AWS, TypeScript, Docker, PostgreSQL, Kubernetes.",
+      "date": "2026-12-01",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": true,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-032",
+      "title": "Software Engineer",
+      "company": "Mesa Logic",
+      "location": "Austin, Texas",
+      "employer_group": "Mesa Logic",
+      "description": "On-site. Work on billing migration for the Mesa Logic team. Required skills: AWS, TypeScript, Docker, PostgreSQL.",
+      "date": "2026-11-30",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 104400.0,
+      "salary_max": 127600.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 116000
+    },
+    {
+      "id": "demo-us-017",
+      "title": "Software Engineer",
+      "company": "Barton Systems",
+      "location": "Austin, Texas",
+      "employer_group": "Barton Systems",
+      "description": "On-site. Work on merchant reconciliation for the Barton Systems team. Required skills: Python, AWS, PostgreSQL, React.",
+      "date": "2026-11-29",
+      "url": null,
+      "skills": [
+        "AWS",
+        "PostgreSQL",
+        "Python",
+        "React"
+      ],
+      "pay_disclosed": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-002",
+      "title": "Software Engineer",
+      "company": "Longhorn Software",
+      "location": "Austin, Texas",
+      "employer_group": "Longhorn Software",
+      "description": "On-site. Work on subscription analytics for the Longhorn Software team. Required skills: Python, AWS, Docker, PostgreSQL.",
+      "date": "2026-11-28",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 93600.0,
+      "salary_max": 114400.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 104000
+    },
+    {
+      "id": "demo-us-033",
+      "title": "Software Engineer",
+      "company": "Barton Systems",
+      "location": "Austin, Texas",
+      "employer_group": "Barton Systems",
+      "description": "Fully remote. Work on data quality for the Barton Systems team. Required skills: Python, AWS, Kubernetes.",
+      "date": "2026-11-27",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Kubernetes",
+        "Python"
+      ],
+      "pay_disclosed": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-018",
+      "title": "Software Engineer",
+      "company": "Barton Systems",
+      "location": "Austin, Texas",
+      "employer_group": "Barton Systems",
+      "description": "Fully remote. Work on customer identity for the Barton Systems team. Required skills: Python, Docker, PostgreSQL, React.",
+      "date": "2026-11-26",
+      "url": null,
+      "skills": [
+        "Docker",
+        "PostgreSQL",
+        "Python",
+        "React"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 110700.0,
+      "salary_max": 135300.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 123000
+    },
+    {
+      "id": "demo-us-003",
+      "title": "Software Engineer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "Fully remote. Work on regional logistics for the Juniper Works team. Required skills: Python, TypeScript, Docker, PostgreSQL, React, Kubernetes.",
+      "date": "2026-11-25",
+      "url": null,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python",
+        "React",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 77.02,
+      "salary_max": 94.13,
+      "salary_currency": "USD",
+      "salary_period": "hourly",
+      "salary_predicted": false,
+      "annual_pay": 177996
+    },
+    {
+      "id": "demo-us-034",
+      "title": "Software Engineer",
+      "company": "Brightwave",
+      "location": "Austin, Texas",
+      "employer_group": "Brightwave",
+      "description": "Hybrid. Work on pricing experiments for the Brightwave team. Required skills: Python, TypeScript, PostgreSQL, React.",
+      "date": "2026-11-24",
+      "url": null,
+      "skills": [
+        "PostgreSQL",
+        "Python",
+        "React",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 121500.0,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 121500
+    },
+    {
+      "id": "demo-us-019",
+      "title": "Software Engineer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "Hybrid. Work on fraud reporting for the Juniper Works team. Required skills: Python, AWS, TypeScript, PostgreSQL, Kubernetes.",
+      "date": "2026-11-23",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 54.95,
+      "salary_max": 67.16,
+      "salary_currency": "USD",
+      "salary_period": "hourly",
+      "salary_predicted": false,
+      "annual_pay": 126994
+    },
+    {
+      "id": "demo-us-004",
+      "title": "Software Engineer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "Hybrid. Work on support triage for the Juniper Works team. Required skills: Python, AWS, TypeScript, Docker, PostgreSQL.",
+      "date": "2026-11-22",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 124200.0,
+      "salary_max": 151800.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 138000
+    },
+    {
+      "id": "demo-us-020",
+      "title": "Software Developer",
+      "company": "Clearfork Cloud",
+      "location": "Austin, Texas",
+      "employer_group": "Clearfork Cloud",
+      "description": "On-site. Work on billing migration for the Clearfork Cloud team. Required skills: Python, AWS, TypeScript, React, Kubernetes.",
+      "date": "2026-11-20",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Kubernetes",
+        "Python",
+        "React",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 89100.0,
+      "salary_max": 108900.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 99000
+    },
+    {
+      "id": "demo-us-005",
+      "title": "Software Developer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "On-site. Work on merchant reconciliation for the Juniper Works team. Required skills: Python, AWS, TypeScript, Docker.",
+      "date": "2026-11-19",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-021",
+      "title": "Software Engineer",
+      "company": "Barton Systems",
+      "location": "Austin, Texas",
+      "employer_group": "Barton Systems",
+      "description": "Fully remote. Work on data quality for the Barton Systems team. Required skills: Python, TypeScript, Docker, PostgreSQL.",
+      "date": "2026-11-17",
+      "url": null,
+      "skills": [
+        "Docker",
+        "PostgreSQL",
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-006",
+      "title": "Software Engineer",
+      "company": "Longhorn Software",
+      "location": "Austin, Texas",
+      "employer_group": "Longhorn Software",
+      "description": "Fully remote. Work on customer identity for the Longhorn Software team. Required skills: Python, AWS, TypeScript, Docker.",
+      "date": "2026-11-16",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 110700.0,
+      "salary_max": 135300.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 123000
+    },
+    {
+      "id": "demo-us-022",
+      "title": "Software Engineer",
+      "company": "Longhorn Software",
+      "location": "Austin, Texas",
+      "employer_group": "Longhorn Software",
+      "description": "Hybrid. Work on pricing experiments for the Longhorn Software team. Required skills: Python, TypeScript, Docker, PostgreSQL, React.",
+      "date": "2026-11-14",
+      "url": null,
+      "skills": [
+        "Docker",
+        "PostgreSQL",
+        "Python",
+        "React",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 129600.0,
+      "salary_max": 158400.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 144000
+    },
+    {
+      "id": "demo-us-007",
+      "title": "Software Engineer",
+      "company": "Barton Systems",
+      "location": "Austin, Texas",
+      "employer_group": "Barton Systems",
+      "description": "Hybrid. Work on fraud reporting for the Barton Systems team. Required skills: Python, AWS, TypeScript, PostgreSQL.",
+      "date": "2026-11-13",
+      "url": null,
+      "skills": [
+        "AWS",
+        "PostgreSQL",
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 155700.0,
+      "salary_max": 190300.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 173000
+    },
+    {
+      "id": "demo-us-023",
+      "title": "Software Engineer",
+      "company": "Barton Systems",
+      "location": "Austin, Texas",
+      "employer_group": "Barton Systems",
+      "description": "On-site. Work on demand planning for the Barton Systems team. Required skills: Python, TypeScript, Docker, PostgreSQL, React.",
+      "date": "2026-11-11",
+      "url": null,
+      "skills": [
+        "Docker",
+        "PostgreSQL",
+        "Python",
+        "React",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 126000.0,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 126000
+    },
+    {
+      "id": "demo-us-008",
+      "title": "Software Engineer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "On-site. Work on billing migration for the Juniper Works team. Required skills: Python, AWS, TypeScript, Docker.",
+      "date": "2026-11-10",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 95400.0,
+      "salary_max": 116600.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 106000
+    },
+    {
+      "id": "demo-us-024",
+      "title": "Software Engineer",
+      "company": "Barton Systems",
+      "location": "Austin, Texas",
+      "employer_group": "Barton Systems",
+      "description": "Fully remote. Work on order tracking for the Barton Systems team. Required skills: Python, AWS, PostgreSQL.",
+      "date": "2026-11-08",
+      "url": null,
+      "skills": [
+        "AWS",
+        "PostgreSQL",
+        "Python"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 101700.0,
+      "salary_max": 124300.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 113000
+    },
+    {
+      "id": "demo-us-009",
+      "title": "Software Engineer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "Fully remote. Work on data quality for the Juniper Works team. Required skills: Python, Docker, Kubernetes.",
+      "date": "2026-11-07",
+      "url": null,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "pay_disclosed": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-025",
+      "title": "Software Developer",
+      "company": "Barton Systems",
+      "location": "Austin, Texas",
+      "employer_group": "Barton Systems",
+      "description": "Hybrid. Work on inventory forecasting for the Barton Systems team. Required skills: Python, AWS, PostgreSQL.",
+      "date": "2026-11-05",
+      "url": null,
+      "skills": [
+        "AWS",
+        "PostgreSQL",
+        "Python"
+      ],
+      "pay_disclosed": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-010",
+      "title": "Software Developer",
+      "company": "Blue Oak",
+      "location": "Austin, Texas",
+      "employer_group": "Blue Oak",
+      "description": "Hybrid. Work on pricing experiments for the Blue Oak team. Required skills: Python, AWS, Docker, React.",
+      "date": "2026-11-04",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "Python",
+        "React"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 122400.0,
+      "salary_max": 149600.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 136000
+    },
+    {
+      "id": "demo-us-026",
+      "title": "Software Engineer",
+      "company": "Sunline Robotics",
+      "location": "Austin, Texas",
+      "employer_group": "Sunline Robotics",
+      "description": "On-site. Work on subscription analytics for the Sunline Robotics team. Required skills: Python, Docker, Kubernetes.",
+      "date": "2026-11-02",
+      "url": null,
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 87300.0,
+      "salary_max": 106700.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 97000
+    },
+    {
+      "id": "demo-us-011",
+      "title": "Software Engineer",
+      "company": "Clearfork Cloud",
+      "location": "Austin, Texas",
+      "employer_group": "Clearfork Cloud",
+      "description": "On-site. Work on demand planning for the Clearfork Cloud team. Required skills: Python, AWS, Kubernetes.",
+      "date": "2026-11-01",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Kubernetes",
+        "Python"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 54.09,
+      "salary_max": 66.11,
+      "salary_currency": "USD",
+      "salary_period": "hourly",
+      "salary_predicted": false,
+      "annual_pay": 125008
+    },
+    {
+      "id": "demo-us-027",
+      "title": "Software Engineer",
+      "company": "Sunline Robotics",
+      "location": "Austin, Texas",
+      "employer_group": "Sunline Robotics",
+      "description": "Fully remote. Work on regional logistics for the Sunline Robotics team. Required skills: Python, AWS, PostgreSQL, React.",
+      "date": "2026-10-30",
+      "url": null,
+      "skills": [
+        "AWS",
+        "PostgreSQL",
+        "Python",
+        "React"
+      ],
+      "pay_disclosed": false,
+      "salary_min": 63.61,
+      "salary_max": 77.74,
+      "salary_currency": "USD",
+      "salary_period": "hourly",
+      "salary_predicted": true,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-012",
+      "title": "Software Engineer",
+      "company": "Clearfork Cloud",
+      "location": "Austin, Texas",
+      "employer_group": "Clearfork Cloud",
+      "description": "Fully remote. Work on order tracking for the Clearfork Cloud team. Required skills: Python, TypeScript.",
+      "date": "2026-10-29",
+      "url": null,
+      "skills": [
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 81900.0,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 81900
+    },
+    {
+      "id": "demo-us-028",
+      "title": "Software Engineer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "Hybrid. Work on support triage for the Juniper Works team. Required skills: Python, Docker.",
+      "date": "2026-10-27",
+      "url": null,
+      "skills": [
+        "Docker",
+        "Python"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 125100.0,
+      "salary_max": 152900.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 139000
+    },
+    {
+      "id": "demo-us-013",
+      "title": "Software Engineer",
+      "company": "Brightwave",
+      "location": "Austin, Texas",
+      "employer_group": "Brightwave",
+      "description": "Hybrid. Work on inventory forecasting for the Brightwave team. Required skills: Python.",
+      "date": "2026-10-26",
+      "url": null,
+      "skills": [
+        "Python"
+      ],
+      "pay_disclosed": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-029",
+      "title": "Software Engineer",
+      "company": "Clearfork Cloud",
+      "location": "Austin, Texas",
+      "employer_group": "Clearfork Cloud",
+      "description": "On-site. Work on merchant reconciliation for the Clearfork Cloud team. Required skills: Python, AWS, TypeScript, Docker, PostgreSQL.",
+      "date": "2026-10-24",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "PostgreSQL",
+        "Python",
+        "TypeScript"
+      ],
+      "pay_disclosed": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-014",
+      "title": "Software Engineer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "On-site. Work on subscription analytics for the Juniper Works team. Required skills: Python, AWS, TypeScript, React, Kubernetes.",
+      "date": "2026-10-23",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Kubernetes",
+        "Python",
+        "React",
+        "TypeScript"
+      ],
+      "pay_disclosed": false,
+      "salary_min": 103500.0,
+      "salary_max": 126500.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": true,
+      "annual_pay": null
+    },
+    {
+      "id": "demo-us-030",
+      "title": "Software Developer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "Fully remote. Work on customer identity for the Juniper Works team. Required skills: Python, AWS.",
+      "date": "2026-10-21",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Python"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 128700.0,
+      "salary_max": 157300.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 143000
+    },
+    {
+      "id": "demo-us-015",
+      "title": "Software Developer",
+      "company": "Barton Systems",
+      "location": "Austin, Texas",
+      "employer_group": "Barton Systems",
+      "description": "Fully remote. Work on regional logistics for the Barton Systems team. Required skills: Python.",
+      "date": "2026-10-20",
+      "url": null,
+      "skills": [
+        "Python"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 135000.0,
+      "salary_max": 165000.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 150000
+    },
+    {
+      "id": "demo-us-031",
+      "title": "Software Engineer",
+      "company": "Clearfork Cloud",
+      "location": "Austin, Texas",
+      "employer_group": "Clearfork Cloud",
+      "description": "Hybrid. Work on fraud reporting for the Clearfork Cloud team. Required skills: Python.",
+      "date": "2026-10-18",
+      "url": null,
+      "skills": [
+        "Python"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 132300.0,
+      "salary_max": 161700.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 147000
+    },
+    {
+      "id": "demo-us-016",
+      "title": "Software Engineer",
+      "company": "Juniper Works",
+      "location": "Austin, Texas",
+      "employer_group": "Juniper Works",
+      "description": "Hybrid. Work on support triage for the Juniper Works team. Required skills: AWS, Docker, React.",
+      "date": "2026-10-17",
+      "url": null,
+      "skills": [
+        "AWS",
+        "Docker",
+        "React"
+      ],
+      "pay_disclosed": true,
+      "salary_min": 101700.0,
+      "salary_max": 124300.0,
+      "salary_currency": "USD",
+      "salary_period": "annual",
+      "salary_predicted": false,
+      "annual_pay": 113000
+    }
+  ]
+}

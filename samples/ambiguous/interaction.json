@@ -1,0 +1,21 @@
+{
+  "request": {
+    "role": "Engineer",
+    "location": "Texas",
+    "seniority": "",
+    "work_mode": "any",
+    "currency": "",
+    "details": "",
+    "review_plan": false
+  },
+  "clarifications": [
+    {
+      "question": "What kind of role are you hiring for, such as Software Engineer or Civil Engineer?",
+      "answer": "Software Engineer"
+    },
+    {
+      "question": "Which city and country should I search, or should the search cover a whole region?",
+      "answer": "Austin, Texas"
+    }
+  ]
+}
