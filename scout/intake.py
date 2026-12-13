@@ -40,7 +40,14 @@ def normalize(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9+#]+", value.casefold()))
 
 
-def baseline(request: HiringRequest) -> IntakeDecision:
+def confirms_texas(location: str, answer: str) -> bool:
+    return location.casefold() == "texas" and normalize(answer) in {
+        "texas", "tx", "texas us", "texas usa", "texas united states",
+        "statewide", "whole state", "the whole state", "entire state", "all of texas",
+    }
+
+
+def baseline(request: HiringRequest, *, statewide: bool = False) -> IntakeDecision:
     role, location, country = request.role.strip(), request.location.strip(), ""
     key = location.casefold()
     region = key.split(",")[0].strip()
@@ -53,7 +60,7 @@ def baseline(request: HiringRequest) -> IntakeDecision:
         country = known[1]
     elif explicit_country:
         country = explicit_country
-    scope_confirmed = (
+    scope_confirmed = statewide or (
         bool(re.search(r"statewide|nationwide|whole state|across (the|all)|entire", location, re.I))
         or bool(re.search(r"statewide|nationwide|whole state|across (the|all)|entire", request.details, re.I))
     )
@@ -66,7 +73,9 @@ def baseline(request: HiringRequest) -> IntakeDecision:
     if len(core_role) < 2 or core_role in VAGUE:
         questions.append(Question(field="role", prompt=ROLE_QUESTION))
     if not country or (location.casefold() == "texas" and not scope_confirmed):
-        questions.append(Question(field="location", prompt=LOCATION_QUESTION))
+        prompt = ("Which city in Texas? Enter Texas again for the whole state."
+                  if location.casefold() == "texas" else LOCATION_QUESTION)
+        questions.append(Question(field="location", prompt=prompt))
     return IntakeDecision(
         market=Market(
             role=role, location=location, country=country, seniority=request.seniority.strip(),

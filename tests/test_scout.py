@@ -65,6 +65,19 @@ def test_restart_review_and_stale_submission(tmp_path):
         reopened.close()
 
 
+@pytest.mark.parametrize("location", ["Texas", " texas ", "statewide", "Texas, USA"])
+def test_confirm_texas_search(service, location):
+    run = service.start(HiringRequest(role="Engineer", location="Texas"), "demo")
+    assert [q["field"] for q in run["pause"]["questions"]] == ["role", "location"]
+    done = service.resume(run["thread_id"], run["pause_id"],
+                          answers={"role": "Software Engineer", "location": location})
+    assert done["status"] == "complete"
+    assert done["brief"]["market"]["location"] == "Texas"
+    assert {p["location"] for p in done["brief"]["evidence"]} == {
+        "Austin, Texas", "Dallas, Texas", "Houston, Texas"
+    }
+
+
 def test_vague_answers_end_without_guessing(service):
     run = service.start(HiringRequest(role="Engineer", location="Texas"), "demo")
     for _ in range(3):

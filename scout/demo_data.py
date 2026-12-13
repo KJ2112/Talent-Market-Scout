@@ -1,4 +1,4 @@
-"""Two deterministic, entirely synthetic job markets for offline demonstrations."""
+"""Deterministic, entirely synthetic job markets for offline demonstrations."""
 from datetime import date, timedelta
 from random import Random
 
@@ -31,7 +31,8 @@ def demo_search(query: Query) -> FetchResult:
     city = normalize(query.location)
     if city in {"austin", "austin tx"}:
         city = "austin texas"
-    market = MARKETS.get((query.country, city))
+    statewide = query.country == "us" and city == "texas"
+    market = MARKETS.get((query.country, "austin texas" if statewide else city))
     if market is None:
         return FetchResult(query=query, provider_count=0)
     role, alternate, size, currency, centre, spread, skills, companies = market
@@ -41,7 +42,11 @@ def demo_search(query: Query) -> FetchResult:
         return FetchResult(query=query, provider_count=0)
 
     jobs = []
-    for i in range(size):
+    # Preserve Austin's existing IDs and add distinct Dallas and Houston jobs.
+    for i in range(size + 16 if statewide else size):
+        location = query.location
+        if statewide:
+            location = "Austin, Texas" if i < size else ("Dallas, Texas", "Houston, Texas")[i % 2]
         rng = Random(930 + i)
         age = (i * 3) % 46 if currency == "USD" else rng.randrange(30)
         title = alternate if i % 5 == 4 else role
@@ -59,7 +64,7 @@ def demo_search(query: Query) -> FetchResult:
         schedule = ["Hybrid", "On-site", "Fully remote"][i % 3]
         jobs.append(Posting(
             id=f"demo-{query.country}-{i + 1:03}", title=title,
-            company=company, location=query.location, areas=[query.location],
+            company=company, location=location, areas=[location],
             posted=DEMO_DATE - timedelta(days=age),
             snippet=f"{schedule}. {context} Required skills: {', '.join(chosen)}.",
             salary_min=round(midpoint * .9 / unit, 2) if i % 4 else None,

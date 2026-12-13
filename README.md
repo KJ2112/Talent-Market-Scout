@@ -27,7 +27,7 @@ Open [localhost:8000](http://127.0.0.1:8000). The first screen loads a saved Ban
 
 The saved briefs were generated with Gemini and cached Adzuna pages. Each run log distinguishes newly requested pages from those already fetched. Ads can expire, and a fresh search will produce different results.
 
-**New search → Demo data** runs the graph offline using synthetic fixtures for the same two markets. Other combinations may yield no matches. **Live Adzuna** runs a new search with your credentials.
+**New search → Demo data** runs the graph offline using synthetic fixtures. For Engineer in Texas, answer Software Engineer and either Austin or Texas. Repeating Texas confirms statewide scope and includes synthetic listings from Austin, Dallas and Houston. Other combinations may yield no matches. **Live Adzuna** runs a new search with your credentials.
 
 ## Use real postings
 

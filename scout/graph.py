@@ -8,7 +8,7 @@ from langgraph.types import Send, interrupt
 
 from scout.analysis import analyse, valid_skills
 from scout.demo_data import DEMO_DATE
-from scout.intake import TITLES, baseline, normalize
+from scout.intake import TITLES, baseline, confirms_texas, normalize
 from scout.jobs import PAGE_SIZE, make_search_tool
 from scout.settings import call_limit
 from scout.models import (
@@ -38,6 +38,7 @@ class ScoutState(TypedDict):
     batches: Annotated[list[dict], operator.add]
     brief: NotRequired[dict]
     unresolved: NotRequired[bool]
+    statewide: NotRequired[bool]
 
 
 class BatchInput(TypedDict):
@@ -54,7 +55,7 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
 
     def intake(state: ScoutState) -> dict:
         request = HiringRequest.model_validate(state["request"])
-        local = baseline(request)
+        local = baseline(request, statewide=state.get("statewide", False))
         # Resolve familiar markets and obvious ambiguity without asking the model to guess.
         known_scope = local.market.country and not request.details and (
             bool(local.questions) or normalize(request.role) in TITLES
@@ -81,6 +82,9 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
             market = local.market
         questions = {question.field: question for question in decision.questions if question.prompt.strip()
                      and (question.field != "details" or local.questions or request.details)}
+        if state.get("statewide"):
+            questions.pop("location", None)
+            market = market.model_copy(update={"location": local.market.location, "country": local.market.country})
         if interpreted:
             for question in local.questions:
                 if question.field == "role":
@@ -110,6 +114,7 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
                             "round": state.get("clarification_round", 0) + 1})
         request = HiringRequest.model_validate(state["request"])
         replacement = {}
+        statewide = state.get("statewide", False)
         exchanges = list(state.get("clarifications", []))
         answers = answer.get("answers", {}) if isinstance(answer, dict) else {}
         if not isinstance(answers, dict):
@@ -118,14 +123,17 @@ def build_graph(mode: Mode, checkpointer, *, model=None, client: httpx.Client | 
             field = question["field"]
             value = answers.get(field, "")
             value = value.strip()[:500 if field == "details" else 100] if isinstance(value, str) else ""
-            if field == "location" and value.casefold() in {"statewide", "whole state", "the whole state", "entire state"}:
+            if field == "location" and confirms_texas(state["market"]["location"], value):
+                statewide = True
+                replacement["location"] = "Texas"
+            elif field == "location" and value.casefold() in {"statewide", "whole state", "the whole state", "entire state"}:
                 replacement["details"] = ("Statewide. " + request.details)[:500]
             elif field == "role" and value.casefold() in {"software", "civil", "mechanical", "electrical"} and normalize(request.role) == "engineer":
                 replacement["role"] = value.title() + " Engineer"
             elif value:
                 replacement[field] = value
             exchanges.append(Exchange(question=question["prompt"], answer=value).model_dump())
-        return {"request": request.model_copy(update=replacement).model_dump(), "clarifications": exchanges,
+        return {"statewide": statewide, "request": request.model_copy(update=replacement).model_dump(), "clarifications": exchanges,
                 "clarification_round": state.get("clarification_round", 0) + 1}
 
     def clear_or_pause(state: ScoutState) -> str:
